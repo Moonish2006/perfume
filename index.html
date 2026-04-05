@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE Perfume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">✦ LUXE</div>
+    <div class="nav-cart" onclick="openCart()">
+      <i class="fas fa-shopping-bag"></i>
+      <div class="badge" id="count">0</div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>The Art of<br><span>Fine Fragrance</span></h1>
+      <p>DISCOVER YOUR SIGNATURE SCENT</p>
+      <button class="btn-gold" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+    </div>
+  </div>
+
+  <!-- COLLECTION -->
+  <div class="section" id="products">
+    <div class="section-title">Our Collection</div>
+    <div class="section-sub">HANDCRAFTED LUXURY FRAGRANCES</div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div class="banner-content">
+      <h2>Exclusive <span>Summer</span> Collection</h2>
+      <p>Limited edition fragrances crafted for the season</p>
+      <button class="btn-gold">SHOP NOW</button>
+    </div>
+  </div>
+
+  <!-- BEST SELLERS -->
+  <div class="section">
+    <div class="section-title">Best Sellers</div>
+    <div class="section-sub">MOST LOVED FRAGRANCES</div>
+    <div class="grid" id="bestGrid"></div>
+  </div>
+
+  <!-- WOMEN COLLECTION -->
+  <div class="section" style="background:#0d0d0d;">
+    <div class="section-title">Women's Collection</div>
+    <div class="section-sub">CRAFTED FOR HER</div>
+    <div class="grid" id="womenGrid"></div>
+  </div>
+
+  <!-- MEN COLLECTION -->
+  <div class="section">
+    <div class="section-title">Men's Collection</div>
+    <div class="section-sub">CRAFTED FOR HIM</div>
+    <div class="grid" id="menGrid"></div>
+  </div>
+
+  <!-- LIMITED EDITION -->
+  <div class="section" style="background:#0d0d0d;">
+    <div class="section-title">Limited Edition</div>
+    <div class="section-sub">RARE · EXCLUSIVE · PRECIOUS</div>
+    <div class="grid" id="limitedGrid"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo" style="font-size:20px;margin-bottom:10px;">✦ LUXE</div>
+    <p>© 2025 <span>LUXE Perfume</span>. All rights reserved.</p>
+  </footer>
+
+  <!-- PRODUCT POPUP -->
+  <div class="overlay" id="popupOverlay">
+    <div class="popup">
+      <img id="popImg" class="popup-img" src="" alt="">
+      <div class="popup-body">
+        <div class="brand" id="popBrand"></div>
+        <h2 id="popName"></h2>
+        <div class="price">₹<span id="popPrice"></span></div>
+        <p id="popDesc"></p>
+        <div class="popup-row">
+          <div>
+            <label>Size</label>
+            <select id="size">
+              <option>30ml</option>
+              <option>50ml</option>
+              <option>100ml</option>
+            </select>
+          </div>
+          <div>
+            <label>Intensity: <span id="ival">5</span>/10</label>
+            <input type="range" min="1" max="10" value="5" oninput="updateIntensity(this.value)">
+          </div>
+        </div>
+        <div class="popup-actions">
+          <button class="btn-add" onclick="addToCart()"><i class="fas fa-bag-shopping"></i> ADD TO CART</button>
+          <button class="btn-close" onclick="closePopup()">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-panel" id="cartPanel" style="display:none;">
+    <div class="cart-header">
+      <h2>Your Bag</h2>
+      <i class="fas fa-times" onclick="closeCart()"></i>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">Total <span>₹<span id="total">0</span></span></div>
+      <button class="btn-gold" style="width:100%;padding:14px;font-size:14px;letter-spacing:2px;">CHECKOUT</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Added to cart ✓</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
